@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Karumbu Co. — Pressed from the earth up</title>
-  <meta name="description" content="Raw sugarcane, sharp lemon and a kick of ginger. Scroll down and the film plays forward; scroll up and it rewinds." />
+  <title>Karumbu Co. — Rooted in sunlight</title>
+  <meta name="description" content="A field-to-glass sugarcane film. Scroll through the harvest, fresh-pressed juice and a bright twist of lemon and ginger." />
   <meta name="theme-color" content="#0c140d" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230c140d'/%3E%3Cpath d='M12.2 20.5C12.4 16.9 11.8 13.7 10.6 10.8C12.6 12.1 13.7 15.6 13.5 20.5H12.2Z' fill='%23d7e34a'/%3E%3Cpath d='M11.6 15.3C9.8 11.6 6.8 9.2 3.4 8.3C6.5 7.9 9.6 9.4 11.6 13' fill='%23d7e34a' opacity='.92'/%3E%3Cpath d='M12.8 14.8C14.7 11.1 17.5 8.5 20.7 7.8C17.6 7.3 14.5 8.9 12.4 12.4' fill='%23d7e34a' opacity='.92'/%3E%3Cpath d='M11.4 12.4C10 8.8 9.6 5.6 11 3C11.9 5.7 12.5 8.6 12.8 12.1' fill='%23d7e34a'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,56 +83,50 @@
     <section class="track" id="track" aria-label="Karumbu Co. product film, scrubbed by scrolling">
       <div class="overlays" id="overlays">
 
-        <!-- Hero (Frame 1: Roots) -->
+        <!-- Opening (Frame 2: Field) -->
         <article class="stage-copy stage-copy--hero is-active" data-stage="0">
-          <h1 class="stage-copy__title">Pressed from<br />the earth up.</h1>
-          <p class="stage-copy__line">Raw sugarcane, sharp lemon and a kick of ginger.</p>
-        </article>
-
-        <!-- Stage 1 (Frame 2: Field) -->
-        <article class="stage-copy" data-stage="1">
           <p class="stage-copy__label">The field</p>
-          <h2 class="stage-copy__title">Rooted in sunlight.</h2>
+          <h1 class="stage-copy__title">Rooted in sunlight.</h1>
           <p class="stage-copy__line">Months of sun build the sweetness into every stalk.</p>
         </article>
 
-        <!-- Stage 2 (Frame 3: Harvest) -->
-        <article class="stage-copy" data-stage="2">
+        <!-- Stage 1 (Frame 3: Harvest) -->
+        <article class="stage-copy" data-stage="1">
           <p class="stage-copy__label">The harvest</p>
           <h2 class="stage-copy__title">One clean cut.</h2>
           <p class="stage-copy__line">Harvested when the cane is at its sweetest.</p>
         </article>
 
-        <!-- Stage 3 (Frame 4: Field to press) -->
-        <article class="stage-copy" data-stage="3">
+        <!-- Stage 2 (Frame 4: Field to press) -->
+        <article class="stage-copy" data-stage="2">
           <p class="stage-copy__label">Field to press</p>
           <h2 class="stage-copy__title">No detours.</h2>
           <p class="stage-copy__line">Freshly cut cane goes straight to the rollers.</p>
         </article>
 
-        <!-- Stage 4 (Frame 5: Press) -->
-        <article class="stage-copy" data-stage="4">
+        <!-- Stage 3 (Frame 5: Press) -->
+        <article class="stage-copy" data-stage="3">
           <p class="stage-copy__label">The press</p>
           <h2 class="stage-copy__title">Every golden drop.</h2>
           <p class="stage-copy__line">Steel rollers squeeze out pure, bright green juice.</p>
         </article>
 
-        <!-- Stage 5 (Frame 6: Pour) -->
-        <article class="stage-copy" data-stage="5">
+        <!-- Stage 4 (Frame 6: Pour) -->
+        <article class="stage-copy" data-stage="4">
           <p class="stage-copy__label">The pour</p>
           <h2 class="stage-copy__title">Poured cold.</h2>
           <p class="stage-copy__line">Straight over ice, like the roadside juice stall.</p>
         </article>
 
-        <!-- Stage 6 (Frame 7: Twist) -->
-        <article class="stage-copy" data-stage="6">
+        <!-- Stage 5 (Frame 7: Twist) -->
+        <article class="stage-copy" data-stage="5">
           <p class="stage-copy__label">The twist</p>
           <h2 class="stage-copy__title">Lemon. Ginger.</h2>
           <p class="stage-copy__line">Lemon lifts it. Ginger warms it.</p>
         </article>
 
-        <!-- End (Frame 8: Pack Shot — button only) -->
-        <div class="stage-copy stage-copy--cta" data-stage="7">
+        <!-- Stage 6 (Frame 8: Pack Shot — button only) -->
+        <div class="stage-copy stage-copy--cta" data-stage="6">
           <!-- ORDER LINK: replace href with your real order URL -->
           <a class="btn btn--cta" href="mailto:hello@karumbu.co?subject=Karumbu%20Co.%20Order">Order now</a>
         </div>
@@ -150,14 +144,13 @@
   <nav class="progress-rail" aria-label="Film chapters">
     <div class="progress-rail__bar" id="progressBar"></div>
     <ol class="progress-rail__dots">
-      <li><button type="button" data-goto="0" aria-label="Roots"></button></li>
-      <li><button type="button" data-goto="1" aria-label="The field"></button></li>
-      <li><button type="button" data-goto="2" aria-label="The harvest"></button></li>
-      <li><button type="button" data-goto="3" aria-label="Field to press"></button></li>
-      <li><button type="button" data-goto="4" aria-label="The press"></button></li>
-      <li><button type="button" data-goto="5" aria-label="The pour"></button></li>
-      <li><button type="button" data-goto="6" aria-label="The twist"></button></li>
-      <li><button type="button" data-goto="7" aria-label="Pack shot"></button></li>
+      <li><button type="button" data-goto="0" aria-label="The field"></button></li>
+      <li><button type="button" data-goto="1" aria-label="The harvest"></button></li>
+      <li><button type="button" data-goto="2" aria-label="Field to press"></button></li>
+      <li><button type="button" data-goto="3" aria-label="The press"></button></li>
+      <li><button type="button" data-goto="4" aria-label="The pour"></button></li>
+      <li><button type="button" data-goto="5" aria-label="The twist"></button></li>
+      <li><button type="button" data-goto="6" aria-label="Pack shot"></button></li>
     </ol>
   </nav>
 

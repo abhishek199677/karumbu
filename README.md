@@ -1,8 +1,9 @@
 # Cinematic Product Scroll — Karumbu Co.
 
 Turn AI-generated product images into a seamless scrolling film on a website, no
-coding required. Scroll down and the film plays forward; scroll up and it
-rewinds. Karumbu Co. (raw sugarcane, lemon, and ginger) is the worked example.
+coding required. The Karumbu Co. story opens in a sunrise-lit sugarcane field
+and follows the harvest, pressing and pour to the finished drink. Scroll down
+and the film plays forward; scroll up and it rewinds.
 
 **Total time: ~1 h 50 m** — Step 1: 20 min · Step 2: 60 min · Step 3: 30 min
 
@@ -32,7 +33,9 @@ karumbu/
 
 All 8 photorealistic 16:9 images are already saved in `frames/k1.jpg` …
 `frames/k8.jpg` following the story sequence:
-**Roots → Field → Harvest → Flight → Press → Pour → Twist → Pack Shot**.
+**Roots → Field → Harvest → Flight → Press → Pour → Twist → Pack Shot**. The
+website opens on the field shot and scrolls through the remaining seven
+chapters, matching the reference recording.
 
 To regenerate or adapt for another product, see `assets/01-image-prompts.md`.
 
@@ -75,6 +78,10 @@ Preview locally (Range requests are required for smooth video seeking):
 python3 assets/dev-server.py 8080
 # open http://localhost:8080
 ```
+
+On Windows PowerShell, run `python assets\dev-server.py 8080` from the project
+root, then open `http://localhost:8080`. Use this server instead of opening
+`site\index.html` directly so the film can seek smoothly while you scroll.
 
 ## Quick fixes
 

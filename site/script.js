@@ -24,17 +24,18 @@
   const notice = document.getElementById("notice");
   const canvas = document.getElementById("atmosphere");
 
-  // Exact scroll windows [start, end] across the 0..1 film timeline.
-  // Edit these windows if text ever sits over the wrong shot.
+  // The recording opens on the field shot, after the film's roots intro.
+  const FILM_START = 0.14;
+
+  // Exact film windows [start, end] for the seven on-page chapters.
   const STAGES = [
-    [0.000, 0.125], // 0: Hero — Roots
-    [0.125, 0.250], // 1: The field
-    [0.250, 0.375], // 2: The harvest
-    [0.375, 0.500], // 3: The flight
-    [0.500, 0.625], // 4: The press
-    [0.625, 0.750], // 5: The pour
-    [0.750, 0.875], // 6: The twist
-    [0.875, 1.001], // 7: Pack shot (ORDER NOW only)
+    [FILM_START, 0.250], // 0: The field
+    [0.250, 0.375], // 1: The harvest
+    [0.375, 0.500], // 2: Field to press
+    [0.500, 0.625], // 3: The press
+    [0.625, 0.750], // 4: The pour
+    [0.750, 0.875], // 5: The twist
+    [0.875, 1.001], // 6: Pack shot (ORDER NOW only)
   ];
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,8 +123,9 @@
   /* ---------- stage selection & text parallax ---------- */
 
   function stageAt(p) {
+    const filmProgress = filmAt(p);
     for (let i = 0; i < STAGES.length; i++) {
-      if (p >= STAGES[i][0] && p < STAGES[i][1]) return i;
+      if (filmProgress >= STAGES[i][0] && filmProgress < STAGES[i][1]) return i;
     }
     return STAGES.length - 1;
   }
@@ -141,16 +143,20 @@
     const i = stageAt(p);
     if (i === STAGES.length - 1) return; // keep final CTA perfectly centered/still
     const [start, end] = STAGES[i];
-    const local = (p - start) / Math.max(0.001, end - start); // 0..1 within current chapter
+    const local = (filmAt(p) - start) / Math.max(0.001, end - start); // 0..1 within current chapter
     const shift = (0.5 - local) * 28; // +14px entering -> -14px leaving
     stageEls[i].style.setProperty("--parallax", `${shift.toFixed(1)}px`);
   }
 
   /* ---------- video scrubbing ---------- */
 
+  function filmAt(p) {
+    return FILM_START + p * (1 - FILM_START);
+  }
+
   function paint(p) {
     if (mode === "video" && video.readyState >= 1 && isFinite(video.duration)) {
-      const t = p * Math.max(0, video.duration - 0.03);
+      const t = filmAt(p) * Math.max(0, video.duration - 0.03);
       if (Math.abs(video.currentTime - t) > 0.015) {
         if (!video.seeking) {
           video.currentTime = t;
@@ -160,7 +166,7 @@
         }
       }
     } else {
-      const i = stageAt(p);
+      const i = Math.min(scenes.length - 1, Math.floor(filmAt(p) * scenes.length));
       scenes.forEach((el, idx) => el.classList.toggle("is-active", idx === i));
     }
   }
@@ -392,8 +398,9 @@
   function goToStage(i) {
     stopAutoPlay();
     const [start, end] = STAGES[i] || STAGES[0];
-    const mid = i === 0 ? 0 : i === STAGES.length - 1 ? 1 : (start + end) * 0.5;
-    window.scrollTo({ top: trackTop + mid * trackSpan, behavior: reduced ? "auto" : "smooth" });
+    const filmMid = i === 0 ? FILM_START : i === STAGES.length - 1 ? 1 : (start + end) * 0.5;
+    const scrollMid = (filmMid - FILM_START) / (1 - FILM_START);
+    window.scrollTo({ top: trackTop + scrollMid * trackSpan, behavior: reduced ? "auto" : "smooth" });
   }
 
   gotoLinks.forEach((el) => {

@@ -398,10 +398,6 @@ a {
   text-shadow: 0 4px 32px rgba(0, 0, 0, 0.72), 0 1px 8px rgba(0, 0, 0, 0.55);
 }
 
-.stage-copy--hero .stage-copy__title {
-  font-size: clamp(2.85rem, 6.8vw, 5.8rem);
-}
-
 .stage-copy__line {
   margin-top: 1em;
   max-width: 34ch;
@@ -610,10 +606,6 @@ a {
 
   .stage-copy.is-active {
     transform: translateY(0);
-  }
-
-  .stage-copy--hero .stage-copy__title {
-    font-size: clamp(2.5rem, 11vw, 3.6rem);
   }
 
   .stage-copy__title {
